@@ -17,6 +17,7 @@
 
 # artifacts
 /artifacts/ag-012-font-comparison/
+/artifacts/wedding-relay/
 
 # next.js
 /.next/
@@ -45,3 +46,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Internal activity brief and collaboration records stay in Drive/local only.
+/docs/LACozzi_Codex_Website_Brief_v1.1.md
+/docs/LACozzi_Website_Log.md
+/docs/internal/
