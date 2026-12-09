@@ -1,6 +1,6 @@
 # 幸福接力季活動頁狀態
 
-更新：2026-12-10 00:31（Asia/Taipei）
+更新：2026-12-10 00:36（Asia/Taipei）
 執行者：Codex
 分支：codex/lacozzi-event-handoff
 基準 commit：ff7eb76
@@ -40,7 +40,14 @@
 - 試辦兩季、演出長度、地區、音響及額外費用、檔期／取消與個資保存規則待確認。
 - 未驗證真實手機 Google 登入、照片上傳與報名寄信。
 - 未查驗既有通知排程的目前狀態；本輪未變更任何排程，亦不建立寄信功能。
-- 本機建置預覽已通過，遠端分支 Preview 建立中。
+- 遠端 Preview 已 READY，活動頁版本為 614a6c2：
+  https://lacozzi0210-dceyrd0p1-maxupports-projects.vercel.app/invitation/happiness-7k3m9q
+- 草稿 PR：https://github.com/Maxupport/Lacozzi0210/pull/17 。未合併 main，未正式發布。
+- Preview 受既有 Vercel 保護；夥伴可由共同協作入口取得臨時分享連結，過期由既有部署重新取得；不關閉部署保護。
+- 遠端瀏覽器驗證：HTTP 200、header/meta noindex、Logo 載入、390／1440px 無溢出、FAQ 鍵盤、報名停用、sitemap 排除、三入口 200 且無反向連結；無 pageerror 或寫入請求。
+- 正式官網首頁、/brand、/partners、/videos 均已唯讀確認 HTTP 200 與頁面標題；未對正式資料做完整回歸。
+- 雲端共同入口已更新 GitHub／Preview／介紹連結與待補狀態；獨立 Log 與手機／桌面截圖已上傳並讀回。
+- GitHub CI 結果請以 PR 最新檢查為準；本機測試結果見上節。
 
 ## 協作
 - 雲端需求與決策以 brief 為準，程式以 repo 為準，雲端 Log 記錄執行進度。
