@@ -15,6 +15,13 @@ test("未確認正式入口、條款及試辦季以前維持不可報名", () =>
   assert.equal(getPublicRegistrationUrl({ ...open, status: "paused" }), null);
   assert.equal(getPublicRegistrationUrl({ ...open, termsConfirmed: false }), null);
   assert.equal(getPublicRegistrationUrl({ ...open, trialQuarters: [] }), null);
+  for (const trialQuarters of [
+    ["2027Q2", "2027Q2"],
+    ["2027Q0", "2027Q3"],
+    ["2027Q2", "2027Q5"],
+    ["Q2", "Q3"],
+    ["2027Q2", ""],
+  ]) assert.equal(getPublicRegistrationUrl({ ...open, trialQuarters }), null);
 });
 
 test("僅開啟已確認的 Google 公開作答網址，拒絕編輯頁與偽裝來源", () => {
