@@ -18,7 +18,7 @@
 | 變數 | 可見範圍 | 用途 |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | 瀏覽器 | Metadata、sitemap 與 robots 使用的網站基準網址 |
-| `NEXT_PUBLIC_YOUTUBE_PLAYLIST_ID` | 瀏覽器 | 演出影音頁的 YouTube 播放清單 |
+| `NEXT_PUBLIC_YOUTUBE_PLAYLIST_ID` | 瀏覽器 | 選填，覆寫演出影音頁的 YouTube 播放清單；未設定或僅含空白時使用既有清單 `PLGxM3M3qVmATPQxekZaownpcmGVlcSA8l` |
 | `INITIAL_OWNER_USERNAME` | seed 指令 | 建立第一位管理員的登入帳號 |
 | `INITIAL_OWNER_PASSWORD` | seed 指令 | 建立第一位管理員的密碼，至少 12 個字元 |
 | `INITIAL_OWNER_DISPLAY_NAME` | seed 指令 | 第一位管理員的顯示名稱 |
