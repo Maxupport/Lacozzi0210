@@ -6,6 +6,7 @@ export const metadata = {
 };
 
 export default function Page() {
-  const playlistId = process.env.NEXT_PUBLIC_YOUTUBE_PLAYLIST_ID;
+  const playlistId = process.env.NEXT_PUBLIC_YOUTUBE_PLAYLIST_ID?.trim()
+    || "PLGxM3M3qVmATPQxekZaownpcmGVlcSA8l";
   return <VideosPage playlistId={playlistId} />;
 }
