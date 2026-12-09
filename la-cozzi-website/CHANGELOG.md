@@ -34,6 +34,7 @@
 
 ### 變更
 
+- 演出影音頁預設嵌入既有 YouTube 播放清單 `PLGxM3M3qVmATPQxekZaownpcmGVlcSA8l`，未設定播放清單環境變數時即可顯示播放器，並保留環境變數覆寫能力。
 - README 改為 La Cozzi 官網實際開發與維運說明。
 - 管理員 seed 改為必須明確提供帳號、密碼與顯示名稱，不再使用內建預設值。
 - 清理既有 ESLint 基準問題至 0 錯誤、0 警告，補齊精確 TypeScript 型別並移除未使用項目。
