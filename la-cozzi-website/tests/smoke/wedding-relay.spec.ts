@@ -18,7 +18,13 @@ test("活動頁防收錄、不可報名、不公開管理資料，介紹入口�
   await expect(page.getByRole("button", { name: "報名即將開放" })).toBeDisabled();
   await expect(page.locator("iframe, form")).toHaveCount(0);
   const plan = page.locator("#plan");
-  for (const text of ["音響費用", "不開放選歌", "主唱由樂團指定", "自選主唱", "試辦兩季"]) await expect(plan).toContainText(text);
+  for (const text of ["拉釦子三人輕奢組合", "演出費全免", "僅需負擔", "車馬費與音響租用費", "不開放選歌", "主唱由樂團指定", "自選主唱", "試辦兩季"]) await expect(plan).toContainText(text);
+  for (const selector of ["#registration", "footer"]) {
+    await expect(page.locator(selector)).toContainText("車馬費與音響租用費");
+    await expect(page.locator(selector)).toContainText("另行加價");
+  }
+  await expect(page.locator("main")).not.toContainText("基本三人組");
+  await expect(page.locator("main")).not.toContainText("三人經典組合");
   await expect(page.locator("#plan details")).toHaveCount(0);
   for (const [label, href] of [["樂團簡介", "/brand"], ["認識團員", "/partners"], ["演出影片", "/videos"]]) {
     const link = page.getByRole("link", { name: new RegExp(label) });

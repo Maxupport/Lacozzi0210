@@ -91,6 +91,7 @@ export default function WeddingRelayPage() {
       <section className={styles.registration} id="registration" aria-labelledby="registration-title">
         <p className={styles.sectionLabel}>{content.copy.registration.label}</p>
         <h2 id="registration-title">{withLineBreaks(content.copy.registration.title)}</h2>
+        <p>{content.copy.registration.valueNote}</p>
         <p>{withLineBreaks(content.copy.registration.introduction, styles.desktopBreak)}</p>
         <div className={styles.registrationPanel}>
           {formUrl ? <><a className={styles.primary} href={formUrl} target="_blank" rel="noopener noreferrer">{content.copy.registration.primary} <span aria-hidden="true">↗</span></a><p className={styles.note}>{content.copy.registration.openNote}</p></> : <><button className={styles.disabled} disabled>{paused ? content.copy.registration.paused : content.copy.registration.upcoming}</button><p>{withLineBreaks(content.copy.registration.closedNote)}</p></>}
