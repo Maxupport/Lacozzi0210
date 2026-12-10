@@ -35,8 +35,11 @@ export const weddingRelay = {
     skip: "跳至活動內容",
     headerNote: "一場相遇，一份幸福接力",
     hero: {
-      primary: "查看方案並報名",
-      terms: ["每季抽出一組新人，享價值 NT$20,000 的拉釦子三人輕奢組合；", "演出費全免，僅需負擔車馬費與音響租用費。"],
+      primary: "立即報名",
+      secondary: "先看活動辦法",
+      introduction: "把現場相遇的音樂，接力成你們的婚禮祝福。",
+      preparation: "請準備一張當天的婚禮現場照片，上傳需登入 Google 帳號。",
+      terms: ["限親自到場的婚禮來賓，每季抽出一組新人。", "基本演出費全免，車馬費與音響租用費另計。"],
       invitationLabel: "幸福接力邀請",
       poem: ["今天，為他們祝福。", "下一次，", "讓音樂陪伴你們。"],
       dedication: ["獻給在婚禮現場", "與我們一起聽歌的你"],

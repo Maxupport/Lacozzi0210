@@ -33,9 +33,13 @@ export default function WeddingRelayPage() {
           <div>
             <p className={styles.eyebrow}>{content.eyebrow}</p>
             <h1 id="hero-title">{withLineBreaks(content.titleLines)}</h1>
-            <p className={styles.heroIntro}>{content.introduction}</p>
-            <a className={styles.primary} href="#plan">{content.copy.hero.primary} <span aria-hidden="true">↗</span></a>
+            <p className={styles.heroIntro}>{content.copy.hero.introduction}</p>
             <p className={styles.heroTerms}>{withLineBreaks(content.copy.hero.terms)}</p>
+            <div className={styles.heroActions}>
+              {formUrl ? <a className={styles.primary} href={formUrl} target="_blank" rel="noopener noreferrer" aria-describedby="hero-preparation">{content.copy.hero.primary} <span aria-hidden="true">↗</span></a> : <p className={styles.heroStatus} role="status">{paused ? content.copy.registration.paused : content.copy.registration.upcoming}</p>}
+              <a className={styles.heroSecondary} href="#plan">{content.copy.hero.secondary} <span aria-hidden="true">↓</span></a>
+            </div>
+            {formUrl && <p className={styles.heroPreparation} id="hero-preparation">{content.copy.hero.preparation}</p>}
           </div>
           <aside className={styles.invitationCard} aria-label={content.copy.hero.invitationLabel}>
             <span className={styles.cardLabel}>La Cozzi · {content.name}</span>
