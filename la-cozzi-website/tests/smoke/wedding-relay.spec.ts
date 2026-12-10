@@ -60,7 +60,7 @@ test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹�
   expect(html).not.toMatch(/drive\.google\.com|docs\.google\.com.*\/edit|1zDwBqO4|1WyIyq3N/);
   await page.getByRole("link", { name: /先看活動辦法/ }).click();
   await expect(page).toHaveURL(new RegExp("#plan$"));
-  const summary = page.locator("summary").filter({ hasText: "父母可以替孩子報名嗎？" });
+  const summary = page.locator("summary").filter({ hasText: "父母可以替子女報名嗎？" });
   await summary.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("details[open]")).toContainText("父母本人必須到場");
