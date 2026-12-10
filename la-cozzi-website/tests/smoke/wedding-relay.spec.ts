@@ -12,12 +12,16 @@ test("活動頁防收錄、不可報名、不公開管理資料，介紹入口�
   });
   const response = await page.goto(weddingRelayPath);
   expect(response?.status()).toBe(200);
+  await expect(page).toHaveTitle("幸福接力｜La Cozzi 拉釦子樂團");
+  await expect(page.locator("main")).not.toContainText("幸福接力季");
   expect(response?.headers()["x-robots-tag"]).toBe("noindex, nofollow");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("把今天的幸福");
   await expect(page.getByRole("button", { name: "報名即將開放" })).toBeDisabled();
   await expect(page.locator("iframe, form")).toHaveCount(0);
   const plan = page.locator("#plan");
+  await expect(plan).toContainText("價值 NT$20,000");
+  await expect(page.locator("#registration")).toContainText("價值 NT$20,000");
   for (const text of ["拉釦子三人輕奢組合", "演出費全免", "僅需負擔", "車馬費與音響租用費", "不開放選歌", "主唱由樂團指定", "自選主唱", "試辦兩季"]) await expect(plan).toContainText(text);
   for (const selector of ["#registration", "footer"]) {
     await expect(page.locator(selector)).toContainText("車馬費與音響租用費");
