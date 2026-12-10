@@ -5,7 +5,7 @@ test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹�
   const writes: string[] = [];
   await page.route("**/*", route => {
     if (!["GET", "HEAD"].includes(route.request().method())) {
-      writes.push(route.request().url());
+      if (new URL(route.request().url()).origin === new URL(test.info().project.use.baseURL as string).origin) writes.push(route.request().url());
       return route.abort();
     }
     return route.continue();
@@ -23,7 +23,23 @@ test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹�
   await expect(registration).toHaveAttribute("rel", "noopener noreferrer");
   await expect(page.getByRole("button", { name: "報名即將開放" })).toHaveCount(0);
   await expect(page.locator("#registration")).toContainText("上傳需要登入 Google 帳號");
-  await expect(page.locator("iframe, form")).toHaveCount(0);
+  const hero = page.locator('section[aria-labelledby="hero-title"]');
+  const immediate = hero.getByRole("link", { name: /立即報名/ });
+  await expect(immediate).toHaveAttribute("href", await registration.getAttribute("href") ?? "");
+  await expect(immediate).toHaveAttribute("target", "_blank");
+  await expect(immediate).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(immediate).toHaveAttribute("aria-describedby", "hero-preparation");
+  for (const text of ["限親自到場", "每季抽出一組", "基本演出費全免", "車馬費與音響租用費另計", "上傳需登入 Google 帳號"]) await expect(hero).toContainText(text);
+  await expect(page.locator("form")).toHaveCount(0);
+  const band = page.locator('section[aria-labelledby="band-preview-title"]');
+  await expect(page.locator("main > section").nth(1)).toHaveAttribute("aria-labelledby", "band-preview-title");
+  await expect(band.getByRole("heading", { level: 2 })).toHaveText("先聽一段，認識拉釦子。");
+  await expect(band.locator("iframe")).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/KzGJkXrdnZM?autoplay=0&playsinline=1&rel=0");
+  await expect(band.locator("iframe")).toHaveAttribute("loading", "lazy");
+  expect(await band.locator("iframe").getAttribute("allow")).not.toContain("autoplay");
+  await expect(band.getByRole("link", { name: /在 YouTube 觀看/ })).toHaveAttribute("href", "https://www.youtube.com/watch?v=KzGJkXrdnZM");
+  await expect(page.locator('section[aria-labelledby="quarter-title"] table')).toHaveCount(1);
+  await expect(page.locator('section[aria-labelledby="faq-title"] table')).toHaveCount(0);
   const plan = page.locator("#plan");
   await expect(plan).toContainText("價值 NT$20,000");
   await expect(page.locator("#registration")).toContainText("價值 NT$20,000");
@@ -42,7 +58,7 @@ test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹�
   }
   const html = await page.content();
   expect(html).not.toMatch(/drive\.google\.com|docs\.google\.com.*\/edit|1zDwBqO4|1WyIyq3N/);
-  await page.getByRole("link", { name: /查看方案並報名/ }).click();
+  await page.getByRole("link", { name: /先看活動辦法/ }).click();
   await expect(page).toHaveURL(new RegExp("#plan$"));
   const summary = page.locator("summary").filter({ hasText: "父母可以替孩子報名嗎？" });
   await summary.focus();
@@ -65,6 +81,14 @@ for (const width of [320, 390, 430, 1440]) {
     expect(overflow).toEqual([]);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator("header img")).toBeVisible();
+    const immediate = page.getByRole("link", { name: /立即報名/ });
+    const box = await immediate.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(width > 760 ? 1000 : 844);
+    if (width <= 760) {
+      const reminder = await page.locator("#hero-preparation").boundingBox();
+      expect(reminder!.y + reminder!.height).toBeLessThanOrEqual(844);
+    }
     await page.screenshot({ path: `artifacts/wedding-relay/${width}-full.png`, fullPage: true });
     await page.screenshot({ path: `artifacts/wedding-relay/${width}-hero.png` });
   });
@@ -83,3 +107,18 @@ test("公開導覽與 sitemap 不反向導入活動頁，robots 允許讀取 noi
     await expect(page.locator(`a[href*="${weddingRelayPath}"]`)).toHaveCount(0);
   }
 });
+
+for (const [width, height] of [[320, 568], [375, 667], [390, 844]]) {
+  test(`手機 ${width}x${height} 首屏可直接報名並看見照片提醒`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(weddingRelayPath);
+    await page.evaluate(() => document.fonts.ready);
+    for (const target of [page.getByRole("link", { name: /立即報名/ }), page.locator("#hero-preparation")]) {
+      const box = await target.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(height);
+    }
+    await page.screenshot({ path: `artifacts/wedding-relay/hero-${width}x${height}.png` });
+  });
+}
