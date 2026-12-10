@@ -166,3 +166,8 @@
   .steps p, .faqs details p, .planCard dl > div, .bandPreviewCopy > p { font-size: 16px; }
   .headerNote { max-width: 190px; font-size: 13px; letter-spacing: .02em; }
 }
+
+/* 往下滑時輕輕停在每段開頭（proximity：段落較長時不會卡住） */
+:global(html:has(.page)) { scroll-snap-type: y proximity; }
+.hero, .bandPreview, .section, .planSection, .registration, .about { scroll-snap-align: start; }
+@media (prefers-reduced-motion: reduce) { :global(html:has(.page)) { scroll-snap-type: none; } }

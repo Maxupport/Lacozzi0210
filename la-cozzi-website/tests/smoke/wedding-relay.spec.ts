@@ -29,7 +29,7 @@ test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹�
   await expect(immediate).toHaveAttribute("target", "_blank");
   await expect(immediate).toHaveAttribute("rel", "noopener noreferrer");
   await expect(immediate).toHaveAttribute("aria-describedby", "hero-preparation");
-  for (const text of ["限親自到場", "每季抽出一組", "基本演出費全免", "車馬費與音響租用費另計", "上傳需登入 Google 帳號"]) await expect(hero).toContainText(text);
+  for (const text of ["親自到場", "每季抽出一組", "價值 NT$20,000", "演出費全免", "車馬費與音響租用費另計", "上傳需登入 Google 帳號"]) await expect(hero).toContainText(text);
   await expect(page.locator("form")).toHaveCount(0);
   const band = page.locator('section[aria-labelledby="band-preview-title"]');
   await expect(page.locator("main > section").nth(1)).toHaveAttribute("aria-labelledby", "band-preview-title");
@@ -43,7 +43,7 @@ test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹�
   const plan = page.locator("#plan");
   await expect(plan).toContainText("價值 NT$20,000");
   await expect(page.locator("#registration")).toContainText("價值 NT$20,000");
-  for (const text of ["拉釦子三人輕奢組合", "演出費全免", "僅需負擔", "車馬費與音響租用費", "不開放選歌", "主唱由樂團指定", "自選主唱", "試辦兩季"]) await expect(plan).toContainText(text);
+  for (const text of ["拉釦子三人輕奢組合", "演出費全免", "僅需負擔", "車馬費與音響租用費", "曲目與主唱由樂團", "自選主唱", "試辦兩季"]) await expect(plan).toContainText(text);
   for (const selector of ["#registration", "footer"]) {
     await expect(page.locator(selector)).toContainText("車馬費與音響租用費");
     await expect(page.locator(selector)).toContainText("另行加價");

@@ -51,7 +51,7 @@ export default function WeddingRelayPage() {
         <div className={styles.heroBottom}><span>{content.copy.hero.bottom}</span><a href="#invitation" aria-label={content.copy.hero.readMore}>↓</a></div>
       </section>
 
-      <section className={styles.bandPreview} aria-labelledby="band-preview-title">
+      <section className={styles.bandPreview} id="invitation" aria-labelledby="band-preview-title">
         <div className={styles.bandPreviewCopy}>
           <p className={styles.sectionLabel}>{content.copy.bandPreview.label}</p>
           <h2 id="band-preview-title">{content.copy.bandPreview.title}</h2>
@@ -73,23 +73,6 @@ export default function WeddingRelayPage() {
         </figure>
       </section>
 
-      <section className={styles.story} id="invitation" aria-labelledby="story-title">
-        <p className={styles.sectionLabel}>{content.copy.story.label}</p>
-        <div className={styles.storyGrid}>
-          <h2 id="story-title">{withLineBreaks(content.copy.story.title)}</h2>
-          <div><p>{content.story}</p><p className={styles.note}>{content.copy.story.note}</p></div>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="steps-title">
-        <p className={styles.sectionLabel}>{content.copy.steps.label}</p>
-        <h2 id="steps-title">{content.copy.steps.title}</h2>
-        <ol className={styles.steps}>
-          {content.steps.map((step, i) => <li key={step.title}><span className={styles.stepNumber}>0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
-        </ol>
-        <p className={styles.note}>{content.copy.steps.note}</p>
-      </section>
-
       <section className={styles.planSection} id="plan" aria-labelledby="plan-title">
         <div className={styles.planIntro}>
           <p className={styles.sectionLabel}>{content.copy.plan.label}</p>
@@ -105,6 +88,15 @@ export default function WeddingRelayPage() {
           <p className={styles.planPending}>{content.copy.plan.pending}</p>
           <a className={styles.secondary} href="#registration">{content.copy.plan.primary} <span aria-hidden="true">↓</span></a>
         </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="steps-title">
+        <p className={styles.sectionLabel}>{content.copy.steps.label}</p>
+        <h2 id="steps-title">{content.copy.steps.title}</h2>
+        <ol className={styles.steps}>
+          {content.steps.map((step, i) => <li key={step.title}><span className={styles.stepNumber}>0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
+        </ol>
+        <p className={styles.note}>{content.copy.steps.note}</p>
       </section>
 
       <section className={styles.section} aria-labelledby="quarter-title">
