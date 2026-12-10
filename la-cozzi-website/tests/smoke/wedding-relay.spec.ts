@@ -5,7 +5,7 @@ test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹�
   const writes: string[] = [];
   await page.route("**/*", route => {
     if (!["GET", "HEAD"].includes(route.request().method())) {
-      writes.push(route.request().url());
+      if (new URL(route.request().url()).origin === new URL(test.info().project.use.baseURL as string).origin) writes.push(route.request().url());
       return route.abort();
     }
     return route.continue();
@@ -30,7 +30,16 @@ test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹�
   await expect(immediate).toHaveAttribute("rel", "noopener noreferrer");
   await expect(immediate).toHaveAttribute("aria-describedby", "hero-preparation");
   for (const text of ["限親自到場", "每季抽出一組", "基本演出費全免", "車馬費與音響租用費另計", "上傳需登入 Google 帳號"]) await expect(hero).toContainText(text);
-  await expect(page.locator("iframe, form")).toHaveCount(0);
+  await expect(page.locator("form")).toHaveCount(0);
+  const band = page.locator('section[aria-labelledby="band-preview-title"]');
+  await expect(page.locator("main > section").nth(1)).toHaveAttribute("aria-labelledby", "band-preview-title");
+  await expect(band.getByRole("heading", { level: 2 })).toHaveText("先聽一段，認識拉釦子。");
+  await expect(band.locator("iframe")).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/KzGJkXrdnZM?autoplay=0&playsinline=1&rel=0");
+  await expect(band.locator("iframe")).toHaveAttribute("loading", "lazy");
+  expect(await band.locator("iframe").getAttribute("allow")).not.toContain("autoplay");
+  await expect(band.getByRole("link", { name: /在 YouTube 觀看/ })).toHaveAttribute("href", "https://www.youtube.com/watch?v=KzGJkXrdnZM");
+  await expect(page.locator('section[aria-labelledby="quarter-title"] table')).toHaveCount(1);
+  await expect(page.locator('section[aria-labelledby="faq-title"] table')).toHaveCount(0);
   const plan = page.locator("#plan");
   await expect(plan).toContainText("價值 NT$20,000");
   await expect(page.locator("#registration")).toContainText("價值 NT$20,000");

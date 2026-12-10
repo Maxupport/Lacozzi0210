@@ -46,6 +46,18 @@ export const weddingRelay = {
       bottom: "從這場婚禮，走向下一段故事",
       readMore: "向下閱讀邀請",
     },
+    bandPreview: {
+      label: "La Cozzi / 真實婚禮現場",
+      title: "先聽一段，認識拉釦子。",
+      sentences: [
+        "La Cozzi 拉釦子樂團，以全程真實演奏的手作音樂，陪伴婚禮裡每個重要時刻。",
+        "我們用有溫度、不喧賓奪主的現場演出，讓音樂自然融入你們的故事。",
+      ],
+      videoId: "KzGJkXrdnZM",
+      videoTitle: "拉釦子婚禮現場演出｜女孩（淡水嘉廬）",
+      caption: "〈女孩〉・新北市淡水嘉廬婚禮現場｜選自拉釦子官方演出精選",
+      watchLabel: "在 YouTube 觀看這支演出",
+    },
     story: {
       label: "01 / 一份來自現場的邀請",
       title: ["因為今天相遇，", "所以想把幸福", "繼續傳下去。"],

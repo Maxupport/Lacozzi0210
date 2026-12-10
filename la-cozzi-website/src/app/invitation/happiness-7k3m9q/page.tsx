@@ -51,6 +51,28 @@ export default function WeddingRelayPage() {
         <div className={styles.heroBottom}><span>{content.copy.hero.bottom}</span><a href="#invitation" aria-label={content.copy.hero.readMore}>↓</a></div>
       </section>
 
+      <section className={styles.bandPreview} aria-labelledby="band-preview-title">
+        <div className={styles.bandPreviewCopy}>
+          <p className={styles.sectionLabel}>{content.copy.bandPreview.label}</p>
+          <h2 id="band-preview-title">{content.copy.bandPreview.title}</h2>
+          {content.copy.bandPreview.sentences.map(sentence => <p key={sentence}>{sentence}</p>)}
+        </div>
+        <figure className={styles.featuredVideo}>
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${content.copy.bandPreview.videoId}?autoplay=0&playsinline=1&rel=0`}
+            title={content.copy.bandPreview.videoTitle}
+            width="560"
+            height="315"
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+          <figcaption>{content.copy.bandPreview.caption}</figcaption>
+          <a href={`https://www.youtube.com/watch?v=${content.copy.bandPreview.videoId}`} target="_blank" rel="noopener noreferrer">{content.copy.bandPreview.watchLabel} <span aria-hidden="true">↗</span></a>
+        </figure>
+      </section>
+
       <section className={styles.story} id="invitation" aria-labelledby="story-title">
         <p className={styles.sectionLabel}>{content.copy.story.label}</p>
         <div className={styles.storyGrid}>
