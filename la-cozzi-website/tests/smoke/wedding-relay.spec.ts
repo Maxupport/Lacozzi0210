@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { weddingRelayPath } from "../../src/config/wedding-relay";
 
-test("活動頁防收錄、不可報名、不公開管理資料，介紹入口正確", async ({ page }) => {
+test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹入口正確", async ({ page }) => {
   const writes: string[] = [];
   await page.route("**/*", route => {
     if (!["GET", "HEAD"].includes(route.request().method())) {
@@ -17,7 +17,12 @@ test("活動頁防收錄、不可報名、不公開管理資料，介紹入口�
   expect(response?.headers()["x-robots-tag"]).toBe("noindex, nofollow");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("把今天的幸福");
-  await expect(page.getByRole("button", { name: "報名即將開放" })).toBeDisabled();
+  const registration = page.getByRole("link", { name: /開啟報名表/ });
+  await expect(registration).toHaveAttribute("href", "https://docs.google.com/forms/d/e/1FAIpQLSfGxz4KWRVdKGxtV4FyaH3FIZbKNtQS_FTlg_xYLFcg1G3QOg/viewform");
+  await expect(registration).toHaveAttribute("target", "_blank");
+  await expect(registration).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.getByRole("button", { name: "報名即將開放" })).toHaveCount(0);
+  await expect(page.locator("#registration")).toContainText("上傳需要登入 Google 帳號");
   await expect(page.locator("iframe, form")).toHaveCount(0);
   const plan = page.locator("#plan");
   await expect(plan).toContainText("價值 NT$20,000");
