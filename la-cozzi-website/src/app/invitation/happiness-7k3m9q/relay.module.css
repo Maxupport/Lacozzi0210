@@ -53,6 +53,7 @@
 .planCard dt { color: var(--muted); }
 .planCard dd { font-weight: 600; }
 .planPending { font-size: 13px; color: #626752; }
+.planValue { color: var(--green); font-size: 24px; font-weight: 700; margin: 0 0 20px !important; }
 .secondary { background: var(--green); color: #fff; width: 100%; margin-top: 24px; font-size: 14px; }
 .secondary:hover { background: #253a2c; }
 .quarterGrid p { color: var(--muted); }

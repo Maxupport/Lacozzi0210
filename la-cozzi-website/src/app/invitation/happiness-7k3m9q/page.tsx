@@ -74,6 +74,7 @@ export default function WeddingRelayPage() {
         <div className={styles.planCard}>
           <p className={styles.cardLabel}>{content.copy.plan.cardLabel}</p>
           <h3>{content.copy.plan.cardTitle}</h3>
+          <p className={styles.planValue}>{content.copy.plan.value}</p>
           <dl>{content.plan.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           <p className={styles.planPending}>{content.copy.plan.pending}</p>
           <a className={styles.secondary} href="#registration">{content.copy.plan.primary} <span aria-hidden="true">↓</span></a>
