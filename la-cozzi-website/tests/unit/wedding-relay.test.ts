@@ -5,23 +5,14 @@ import { getPublicRegistrationUrl, weddingRelay, type RegistrationSettings } fro
 const open: RegistrationSettings = {
   status: "open",
   formUrl: "https://docs.google.com/forms/d/e/verified-example/viewform",
-  termsConfirmed: true,
-  trialQuarters: ["2027Q2", "2027Q3"],
+  formVerified: true,
 };
 
-test("未確認正式入口、條款及試辦季以前維持不可報名", () => {
-  assert.equal(getPublicRegistrationUrl(weddingRelay.registration), null);
+test("只在入口已核實且明確開放時提供報名，不將登記當成試辦季度確認", () => {
+  assert.equal(getPublicRegistrationUrl(weddingRelay.registration), weddingRelay.registration.formUrl);
   assert.equal(getPublicRegistrationUrl({ ...open, status: "upcoming" }), null);
   assert.equal(getPublicRegistrationUrl({ ...open, status: "paused" }), null);
-  assert.equal(getPublicRegistrationUrl({ ...open, termsConfirmed: false }), null);
-  assert.equal(getPublicRegistrationUrl({ ...open, trialQuarters: [] }), null);
-  for (const trialQuarters of [
-    ["2027Q2", "2027Q2"],
-    ["2027Q0", "2027Q3"],
-    ["2027Q2", "2027Q5"],
-    ["Q2", "Q3"],
-    ["2027Q2", ""],
-  ]) assert.equal(getPublicRegistrationUrl({ ...open, trialQuarters }), null);
+  assert.equal(getPublicRegistrationUrl({ ...open, formVerified: false }), null);
 });
 
 test("僅開啟已確認的 Google 公開作答網址，拒絕編輯頁與偽裝來源", () => {

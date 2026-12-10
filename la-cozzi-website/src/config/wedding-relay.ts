@@ -5,16 +5,13 @@ type RelayStatus = "upcoming" | "open" | "paused";
 export type RegistrationSettings = {
   status: RelayStatus;
   formUrl: string;
-  termsConfirmed: boolean;
-  trialQuarters: readonly string[];
+  formVerified: boolean;
 };
 
 // Only verified public response URLs belong here. Never use a form editor URL.
 export function getPublicRegistrationUrl(settings: RegistrationSettings): string | null {
-  const validTrialQuarters = settings.trialQuarters.length === 2
-    && new Set(settings.trialQuarters).size === 2
-    && settings.trialQuarters.every(quarter => /^[1-9]\d{3}Q[1-4]$/.test(quarter));
-  if (settings.status !== "open" || !settings.termsConfirmed || !validTrialQuarters) return null;
+  // Opening registration collects details; it does not confirm a trial quarter or eligibility.
+  if (settings.status !== "open" || !settings.formVerified) return null;
   try {
     const url = new URL(settings.formUrl);
     if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
@@ -64,7 +61,7 @@ export const weddingRelay = {
       cardLabel: "留給現場來賓的專屬婚禮禮遇",
       cardTitle: "拉釦子三人輕奢組合",
       value: "價值 NT$20,000",
-      pending: "車馬費與音響租用費的金額、服務地區、演出長度，以及檔期、取消等條件，將在正式開放前清楚說明。",
+      pending: "車馬費與音響租用費的金額、服務地區、演出長度，以及檔期、取消等條件，將在確認演出安排前清楚說明。",
       primary: "已了解方案，查看報名狀態",
     },
     quarters: {
@@ -85,7 +82,7 @@ export const weddingRelay = {
       upcoming: "報名即將開放",
       paused: "報名暫停中",
       closedNote: ["正式報名入口與活動條件確認後，會在這裡開放。", "目前尚無法報名，如有問題歡迎聯繫我們。"],
-      privacy: "資料與照片僅供本活動出席核對、分組及通知，不公開名單或照片，也不將照片用於社群宣傳。資料保存與刪除規則將於正式開放前確認。本週通知由團隊人工處理。",
+      privacy: "資料與照片僅供本活動出席核對、分組及通知，不公開名單或照片，也不將照片用於社群宣傳。資料保存與刪除說明請見報名表；如需更正、停止通知或申請刪除，請聯繫活動信箱。本週通知由團隊人工處理。",
     },
     faq: { label: "06 / 你可能想知道", title: "把小疑問，先聊清楚。" },
     about: {
@@ -101,10 +98,9 @@ export const weddingRelay = {
     },
   },
   registration: {
-    status: "upcoming",
-    formUrl: "",
-    termsConfirmed: false,
-    trialQuarters: [],
+    status: "open",
+    formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfGxz4KWRVdKGxtV4FyaH3FIZbKNtQS_FTlg_xYLFcg1G3QOg/viewform",
+    formVerified: true,
   } satisfies RegistrationSettings,
   story: "今天，因為新人的邀請，我們有機會用音樂相遇。也想把婚禮裡這份溫暖，接力到下一對新人身上。這份邀請只留給親自參與拉釦子演出婚禮的現場來賓；如果你或家裡的孩子正在準備婚禮，歡迎報名，讓我們有機會再次相見。",
   steps: [
@@ -134,11 +130,11 @@ export const weddingRelay = {
     ["誰可以報名？", "僅限親自參加由拉釦子演出的新人婚禮之現場來賓。轉傳網址或 QR Code，不會讓未到場的人取得資格。"],
     ["父母可以替孩子報名嗎？", "可以，但父母本人必須到場，並留下自己的姓名、Email 與電話。後續再由新人本人確認；父母代報時的線上確認方式，將依正式辦法另行通知。"],
     ["為什麼需要一張現場照片？", "照片只供團隊核對出席，不會公開，也不作社群宣傳素材。送出完整資料不等於通過出席核對、取得抽選資格或得獎。"],
-    ["為什麼要登入 Google 帳號？", "Google 表單的照片上傳功能需要登入 Google 帳號。請先準備一張當天現場婚禮照片；正式報名入口開放後會另開 Google 表單。"],
+    ["為什麼要登入 Google 帳號？", "Google 表單的照片上傳功能需要登入 Google 帳號。請先準備一張當天現場婚禮照片；點選「開啟報名表」會另開 Google 表單。"],
     ["我的婚期會分在哪一梯？", "依你自己的預計婚期所屬季度分組，不依報名時間或參加哪場婚禮分組。季度與預計抽選窗口請見上方對照表；表中的窗口不代表該梯已確定舉行。"],
     ["什麼時候抽選？", "約在婚期所屬季度開始前一個半月安排。正式日期與線上進場方式另以 Email 通知；目前試辦涵蓋哪兩季仍待確認。"],
     ["一定要本人上線參與嗎？", "正式線上抽選要求本人上線參與，進場方式與參與辦法另行通知。父母代報時的線上確認方式尚待定案，不先承諾父母可取代新人參與。"],
-    ["這份專屬婚禮禮遇包含什麼？", "獲選新人可享價值 NT$20,000 的拉釦子三人輕奢組合演出方案，演出費全免，僅需負擔車馬費與音響租用費。車馬費與音響租用費的金額、服務地區與演出長度，會在正式開放前清楚說明；如希望自選主唱或增加樂手，可另行加價並確認檔期。"],
+    ["這份專屬婚禮禮遇包含什麼？", "獲選新人可享價值 NT$20,000 的拉釦子三人輕奢組合演出方案，演出費全免，僅需負擔車馬費與音響租用費。車馬費與音響租用費的金額、服務地區與演出長度，會在確認演出安排前清楚說明；如希望自選主唱或增加樂手，可另行加價並確認檔期。"],
     ["可以選歌或指定主唱嗎？", "輕奢組合不開放選歌，主唱由樂團指定。自選主唱或增加樂手可另行加價，價格、可選人員及檔期須另外確認。"],
     ["婚期還沒確定，或超過試辦期間呢？", "婚期未定者先待分組確認；預計先試辦兩季，較後面的季度視營運狀況另行通知，不保證每個婚期都有活動。"],
     ["已過抽選時間才報名怎麼辦？", "由團隊聯繫確認，不自動補抽，也不自動挪到其他季度。"],
