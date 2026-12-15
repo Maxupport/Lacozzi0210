@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { Fragment } from "react";
-import { weddingRelay as content, getPublicRegistrationUrl } from "@/config/wedding-relay";
+import { weddingRelay as content, getPublicRegistrationUrl, weddingRelayArchived } from "@/config/wedding-relay";
 import styles from "./relay.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = weddingRelayArchived ? {
+  title: "404｜找不到頁面",
+  robots: { index: false, follow: false },
+} : {
   title: `${content.name}｜La Cozzi 拉釦子樂團`,
   description: content.introduction,
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
@@ -17,6 +21,8 @@ function withLineBreaks(lines: readonly string[], breakClass?: string) {
 }
 
 export default function WeddingRelayPage() {
+  if (weddingRelayArchived) notFound();
+
   const formUrl = getPublicRegistrationUrl(content.registration);
   const paused = (content.registration.status as string) === "paused";
 

@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
-import { weddingRelayPath } from "../../src/config/wedding-relay";
+import { weddingRelayPath, weddingRelayArchived } from "../../src/config/wedding-relay";
+
+test.describe("活動開放時的完整流程（封存期間保留）", () => {
+  test.skip(weddingRelayArchived, "活動暫時封存，重新開放時恢復完整流程驗證");
 
 test("活動頁防收錄、開啟正式問卷、不公開管理資料，介紹入口正確", async ({ page }) => {
   const writes: string[] = [];
@@ -122,3 +125,19 @@ for (const [width, height] of [[320, 568], [375, 667], [390, 844]]) {
     await page.screenshot({ path: `artifacts/wedding-relay/hero-${width}x${height}.png` });
   });
 }
+
+});
+
+test("封存活動原網址回傳 404，不洩露活動內容或報名入口", async ({ page, request }) => {
+  test.skip(!weddingRelayArchived, "僅驗證封存狀態");
+  for (const suffix of ["", "?from=poster", "/"]) {
+    const response = await page.goto(weddingRelayPath + suffix);
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("link", { name: /立即報名|開啟報名表/ })).toHaveCount(0);
+    expect(await page.content()).not.toMatch(/免費 6 首歌|1FAIpQLSfGxz4KWR/);
+  }
+  expect((await request.head(weddingRelayPath)).status()).toBe(404);
+  for (const path of ["/", "/brand", "/partners", "/videos"]) {
+    expect((await request.get(path)).status()).toBe(200);
+  }
+});

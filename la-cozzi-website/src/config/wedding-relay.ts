@@ -1,4 +1,6 @@
 export const weddingRelayPath = "/invitation/happiness-7k3m9q";
+// Temporarily archived by Max on 2026-12-15. Keep all content for a future restart.
+export const weddingRelayArchived = true;
 const titleLines = ["把今天的幸福，", "接力到你的婚禮。"] as const;
 
 type RelayStatus = "upcoming" | "open" | "paused";
